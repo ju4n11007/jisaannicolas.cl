@@ -1,848 +1,1664 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jardín Infantil San Nicolás | Arica, Chile</title>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --amarillo: #FFD94A;
-    --naranja: #FF8C42;
-    --rosa: #FF6B9D;
-    --azul: #4ECDC4;
-    --verde: #95E06C;
-    --morado: #A78BFA;
-    --celeste: #60A5FA;
-    --blanco: #FFFDF7;
-    --texto: #2D3748;
-    --texto-suave: #718096;
-    --sombra: 0 8px 32px rgba(0,0,0,0.10);
-  }
-  * { margin:0; padding:0; box-sizing:border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: 'Nunito', sans-serif;
-    background: var(--blanco);
-    color: var(--texto);
-    overflow-x: hidden;
-  }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jardín Infantil San Nicolás · Arica</title>
 
-  /* ===== NAVBAR ===== */
-  nav {
-    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
-    background: rgba(255,253,247,0.96);
-    backdrop-filter: blur(12px);
-    border-bottom: 3px solid var(--amarillo);
-    padding: 0 2rem;
-    display: flex; align-items: center; justify-content: space-between;
-    height: 70px;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-  }
-  .nav-logo {
-    display: flex; align-items: center; gap: 12px; text-decoration: none;
-  }
-  .nav-logo img {
-    height: 50px; width: 50px; object-fit: contain;
-    border-radius: 50%; border: 3px solid var(--amarillo);
-  }
-  .nav-logo-text {
-    font-family: 'Fredoka One', cursive;
-    font-size: 1.2rem; color: var(--naranja); line-height: 1.1;
-  }
-  .nav-logo-text span { display:block; font-size:0.75rem; color: var(--texto-suave); font-family:'Nunito',sans-serif; font-weight:600; }
-  .nav-links { display: flex; gap: 0.3rem; list-style:none; }
-  .nav-links a {
-    text-decoration:none; color: var(--texto);
-    font-weight: 700; font-size: 0.85rem;
-    padding: 6px 12px; border-radius: 999px;
-    transition: all 0.2s;
-  }
-  .nav-links a:hover { background: var(--amarillo); color: #7c5c00; }
-  .nav-cta {
-    background: var(--naranja); color: white !important;
-    border-radius: 999px; padding: 8px 18px !important;
-    box-shadow: 0 4px 12px rgba(255,140,66,0.35);
-    transition: transform 0.2s, box-shadow 0.2s !important;
-  }
-  .nav-cta:hover { transform: scale(1.05); box-shadow: 0 6px 18px rgba(255,140,66,0.5) !important; background: var(--naranja) !important; color:white !important; }
+    <!-- Fuentes con carácter artesanal -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Patrick+Hand&family=Caveat:wght@600;700&display=swap" rel="stylesheet" />
 
-  /* ===== HERO ===== */
-  .hero {
-    min-height: 100vh;
-    background: linear-gradient(160deg, #FFF9E6 0%, #E0F7FA 50%, #FCE4F0 100%);
-    display: flex; align-items: center; justify-content: center;
-    position: relative; overflow: hidden;
-    padding: 90px 2rem 4rem;
-  }
-  .hero-bg-shapes { position:absolute; inset:0; pointer-events:none; }
-  .shape {
-    position: absolute; border-radius: 50%;
-    opacity: 0.18;
-  }
-  .shape-1 { width:320px;height:320px; background:var(--amarillo); top:-80px; left:-80px; animation: float 7s ease-in-out infinite; }
-  .shape-2 { width:200px;height:200px; background:var(--rosa); bottom:60px; right:-50px; animation: float 9s ease-in-out infinite reverse; }
-  .shape-3 { width:150px;height:150px; background:var(--azul); top:40%; left:60%; animation: float 6s ease-in-out infinite 1s; }
-  .shape-4 { width:100px;height:100px; background:var(--verde); bottom:20%; left:10%; animation: float 8s ease-in-out infinite 2s; }
-  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-22px)} }
+    <style>
+        /* ===== RESET Y BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: #fcf8f0;
+            color: #3d2e1e;
+            line-height: 1.5;
+        }
 
-  .hero-content { position:relative; z-index:1; display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:center; max-width:1100px; width:100%; }
-  .hero-badge {
-    display:inline-flex; align-items:center; gap:6px;
-    background:white; border-radius:999px; padding:6px 16px;
-    font-size:0.8rem; font-weight:700; color:var(--naranja);
-    box-shadow: 0 4px 14px rgba(0,0,0,0.10); margin-bottom:1rem;
-    border: 2px solid var(--amarillo);
-  }
-  .hero-badge .dot { width:8px;height:8px;border-radius:50%;background:var(--verde);display:inline-block; animation: pulse 1.5s infinite; }
-  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
-  .hero h1 {
-    font-family:'Fredoka One',cursive;
-    font-size: clamp(2.2rem, 5vw, 3.5rem);
-    line-height: 1.1; color: var(--texto); margin-bottom:1rem;
-  }
-  .hero h1 em { color: var(--naranja); font-style:normal; }
-  .hero p { font-size:1.1rem; color: var(--texto-suave); line-height:1.7; margin-bottom:1.8rem; font-weight:600; }
-  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
-  .btn-primary {
-    background: var(--naranja); color:white; border:none;
-    padding: 14px 28px; border-radius: 999px; font-family:'Nunito',sans-serif;
-    font-weight:800; font-size:1rem; cursor:pointer; text-decoration:none;
-    display:inline-flex; align-items:center; gap:8px;
-    box-shadow: 0 6px 20px rgba(255,140,66,0.4);
-    transition: transform 0.2s, box-shadow 0.2s;
-  }
-  .btn-primary:hover { transform:translateY(-3px); box-shadow: 0 10px 28px rgba(255,140,66,0.5); }
-  .btn-secondary {
-    background: white; color: var(--texto); border: 2.5px solid var(--amarillo);
-    padding: 14px 28px; border-radius: 999px; font-family:'Nunito',sans-serif;
-    font-weight:800; font-size:1rem; cursor:pointer; text-decoration:none;
-    display:inline-flex; align-items:center; gap:8px;
-    transition: all 0.2s;
-  }
-  .btn-secondary:hover { background:var(--amarillo); color:#7c5c00; transform:translateY(-3px); }
-  .hero-trust {
-    display:flex; gap:1.5rem; margin-top:2rem; flex-wrap:wrap;
-  }
-  .trust-pill {
-    display:flex; align-items:center; gap:6px;
-    background:white; border-radius:999px; padding:6px 14px;
-    font-size:0.78rem; font-weight:700; color:var(--texto);
-    box-shadow:0 2px 10px rgba(0,0,0,0.08); border:1.5px solid #f0f0f0;
-  }
-  .trust-pill .icon { font-size:1rem; }
+        /* ===== VARIABLES ===== */
+        :root {
+            --papel: #fcf8f0;
+            --tiza: #faf0dc;
+            --corcho: #d9b382;
+            --corcho-oscuro: #b88a5e;
+            --rojo-crayon: #d65a4b;
+            --naranja-tiza: #e8843a;
+            --amarillo-suave: #f5d98f;
+            --verde-pastel: #b5d3a8;
+            --azul-acuarela: #8ab9c9;
+            --texto: #3d2e1e;
+            --texto-claro: #6b5a48;
+            --sombra-papel: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --borde-manchado: 3px solid #d9b382;
+        }
 
-  /* Hero visual */
-  .hero-visual { display:flex; justify-content:center; align-items:center; position:relative; }
-  .hero-img-wrapper {
-    position:relative; width:360px; height:360px;
-  }
-  .hero-img-circle {
-    width:300px; height:300px; border-radius:50%;
-    background: linear-gradient(135deg, var(--amarillo), var(--naranja));
-    display:flex; align-items:center; justify-content:center;
-    margin: 30px auto; box-shadow:0 20px 60px rgba(255,140,66,0.3);
-    overflow:hidden; border:6px solid white;
-  }
-  .hero-img-circle img { width:100%; height:100%; object-fit:cover; }
-  .hero-float-card {
-    position:absolute; background:white; border-radius:18px; padding:12px 16px;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.12); font-size:0.78rem; font-weight:700;
-    display:flex; align-items:center; gap:8px; white-space:nowrap;
-    animation: float 5s ease-in-out infinite;
-  }
-  .card-1 { top:10px; right:0; animation-delay:0s; border-left:4px solid var(--verde); }
-  .card-2 { bottom:40px; left:0; animation-delay:1.5s; border-left:4px solid var(--rosa); }
-  .card-3 { top:45%; right:-20px; animation-delay:3s; border-left:4px solid var(--azul); }
-  .hero-float-card .fc-icon { font-size:1.4rem; }
-  .hero-float-card .fc-label { color:var(--texto-suave); font-weight:600; font-size:0.7rem; display:block; }
+        /* ===== UTILIDADES ===== */
+        .contenedor {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
 
-  /* ===== SECTION BASE ===== */
-  section { padding: 5rem 2rem; }
-  .section-inner { max-width:1100px; margin:0 auto; }
-  .section-tag {
-    display:inline-block; background:var(--amarillo); color:#7c5c00;
-    font-weight:800; font-size:0.75rem; padding:4px 14px; border-radius:999px;
-    letter-spacing:0.08em; text-transform:uppercase; margin-bottom:0.75rem;
-  }
-  .section-title {
-    font-family:'Fredoka One',cursive; font-size:clamp(1.8rem,4vw,2.6rem);
-    color:var(--texto); margin-bottom:1rem; line-height:1.15;
-  }
-  .section-title em { color:var(--naranja); font-style:normal; }
-  .section-sub { font-size:1rem; color:var(--texto-suave); max-width:560px; font-weight:600; line-height:1.7; }
+        .etiqueta-seccion {
+            display: inline-block;
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--rojo-crayon);
+            background: var(--amarillo-suave);
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px 12px 40px 12px;
+            transform: rotate(-1deg);
+            margin-bottom: 0.5rem;
+            border: 2px dashed var(--corcho);
+        }
 
-  /* ===== TRUST BAR ===== */
-  .trust-bar {
-    background: var(--texto); padding: 2rem;
-    display:flex; justify-content:center;
-  }
-  .trust-bar-inner {
-    max-width:1000px; width:100%;
-    display:flex; justify-content:space-around; align-items:center; flex-wrap:wrap; gap:1.5rem;
-  }
-  .trust-item { text-align:center; }
-  .trust-num {
-    font-family:'Fredoka One',cursive; font-size:2.4rem; color:var(--amarillo); line-height:1;
-  }
-  .trust-label { font-size:0.75rem; color:#a0aec0; font-weight:700; margin-top:2px; letter-spacing:0.04em; }
-  .trust-divider { width:1px; height:50px; background:rgba(255,255,255,0.12); }
+        .titulo-seccion {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2rem, 5vw, 3rem);
+            font-weight: 700;
+            color: var(--texto);
+            line-height: 1.2;
+            margin-bottom: 0.75rem;
+        }
+        .titulo-seccion em {
+            color: var(--naranja-tiza);
+            font-style: normal;
+            border-bottom: 4px dotted var(--amarillo-suave);
+        }
 
-  /* ===== NOSOTROS ===== */
-  .nosotros { background: #FFFDF7; }
-  .nosotros-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; margin-top:3rem; }
-  .value-cards { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
-  .value-card {
-    background:white; border-radius:20px; padding:1.25rem;
-    box-shadow: var(--sombra); border: 2px solid transparent;
-    transition: border-color 0.2s, transform 0.2s;
-    cursor: default;
-  }
-  .value-card:hover { border-color: var(--amarillo); transform:translateY(-4px); }
-  .value-card .vc-icon { font-size:2rem; margin-bottom:0.5rem; display:block; }
-  .value-card h4 { font-weight:800; font-size:0.9rem; margin-bottom:0.25rem; }
-  .value-card p { font-size:0.8rem; color:var(--texto-suave); font-weight:600; }
-  .nosotros-text p { font-size:1rem; color:var(--texto-suave); line-height:1.8; font-weight:600; margin-bottom:1rem; }
-  .highlight-box {
-    background: linear-gradient(135deg,#FFF9E0,#FFECB3);
-    border-left: 5px solid var(--amarillo);
-    border-radius: 0 16px 16px 0; padding:1.25rem 1.5rem; margin-top:1.5rem;
-    font-weight:700; font-size:0.95rem; color:#7c5c00;
-  }
+        .bajada-seccion {
+            font-size: 1.05rem;
+            color: var(--texto-claro);
+            font-weight: 600;
+            max-width: 600px;
+        }
 
-  /* ===== NIVELES ===== */
-  .niveles { background: linear-gradient(160deg, #E0F7FA 0%, #EDE7F6 100%); }
-  .niveles-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
-  .nivel-card {
-    background:white; border-radius:28px; padding:2rem 1.5rem;
-    box-shadow: var(--sombra); text-align:center;
-    transition: transform 0.3s, box-shadow 0.3s;
-    position:relative; overflow:hidden;
-  }
-  .nivel-card::before {
-    content:''; position:absolute; top:0;left:0;right:0; height:6px;
-  }
-  .nivel-card.c1::before { background:var(--naranja); }
-  .nivel-card.c2::before { background:var(--azul); }
-  .nivel-card.c3::before { background:var(--morado); }
-  .nivel-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(0,0,0,0.13); }
-  .nivel-emoji { font-size:3.5rem; margin-bottom:1rem; display:block; }
-  .nivel-card h3 { font-family:'Fredoka One',cursive; font-size:1.4rem; color:var(--texto); margin-bottom:0.5rem; }
-  .nivel-card .nivel-edad {
-    display:inline-block; font-size:0.72rem; font-weight:800;
-    padding:3px 12px; border-radius:999px; margin-bottom:1rem;
-  }
-  .c1 .nivel-edad { background:#FFF3E0; color:#E65100; }
-  .c2 .nivel-edad { background:#E0F7FA; color:#006064; }
-  .c3 .nivel-edad { background:#F3E5F5; color:#6A1B9A; }
-  .nivel-card p { font-size:0.87rem; color:var(--texto-suave); line-height:1.7; font-weight:600; margin-bottom:1.25rem; }
-  .nivel-features { list-style:none; text-align:left; }
-  .nivel-features li {
-    font-size:0.82rem; font-weight:700; color:var(--texto);
-    padding:5px 0; display:flex; align-items:center; gap:8px;
-  }
-  .nivel-features li::before { content:'✓'; font-weight:900; flex-shrink:0; }
-  .c1 .nivel-features li::before { color:var(--naranja); }
-  .c2 .nivel-features li::before { color:var(--azul); }
-  .c3 .nivel-features li::before { color:var(--morado); }
+        /* efecto "papel arrugado" de fondo */
+        .fondo-papel {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d9b382' fill-opacity='0.08'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
 
-  /* ===== INCLUSIÓN ===== */
-  .inclusion {
-    background: var(--naranja); padding:4rem 2rem;
-    position:relative; overflow:hidden;
-  }
-  .inclusion::before { content:''; position:absolute; top:-60px;left:-60px; width:200px;height:200px; border-radius:50%; background:rgba(255,255,255,0.08); }
-  .inclusion::after { content:''; position:absolute; bottom:-80px;right:-50px; width:280px;height:280px; border-radius:50%; background:rgba(255,255,255,0.07); }
-  .inclusion-inner { max-width:900px; margin:0 auto; display:grid; grid-template-columns:auto 1fr; gap:3rem; align-items:center; position:relative;z-index:1; }
-  .inclusion-icon { font-size:5rem; }
-  .inclusion h2 { font-family:'Fredoka One',cursive; font-size:2rem; color:white; margin-bottom:0.75rem; }
-  .inclusion p { color:rgba(255,255,255,0.9); font-weight:600; font-size:1rem; line-height:1.7; }
-  .inclusion-tags { display:flex; gap:0.6rem; flex-wrap:wrap; margin-top:1rem; }
-  .inclusion-tag { background:rgba(255,255,255,0.2); color:white; font-size:0.78rem; font-weight:800; padding:5px 14px; border-radius:999px; border:1.5px solid rgba(255,255,255,0.35); }
+        /* ===== HEADER STICKY ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(252, 248, 240, 0.94);
+            backdrop-filter: blur(6px);
+            border-bottom: 4px solid var(--corcho);
+            padding: 0.6rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem 1rem;
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.06);
+        }
 
-  /* ===== INSTALACIONES ===== */
-  .instalaciones { background:#FFFDF7; }
-  .inst-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem; margin-top:3rem; }
-  .inst-card {
-    border-radius:24px; overflow:hidden; box-shadow:var(--sombra);
-    transition: transform 0.3s; cursor:default;
-  }
-  .inst-card:hover { transform:scale(1.03); }
-  .inst-img { height:200px; background:#f0f0f0; overflow:hidden; }
-  .inst-img img { width:100%;height:100%;object-fit:cover; transition:transform 0.4s; }
-  .inst-card:hover .inst-img img { transform:scale(1.08); }
-  .inst-info { background:white; padding:1.25rem; }
-  .inst-info h4 { font-family:'Fredoka One',cursive; font-size:1.1rem; color:var(--texto); margin-bottom:0.3rem; }
-  .inst-info p { font-size:0.82rem; color:var(--texto-suave); font-weight:600; }
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            text-decoration: none;
+        }
+        .header-logo img {
+            height: 48px;
+            width: 48px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 3px solid var(--corcho);
+            background: var(--tiza);
+        }
+        .header-nombre {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--rojo-crayon);
+            line-height: 1.1;
+        }
+        .header-nombre span {
+            display: block;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--texto-claro);
+            letter-spacing: 0.04em;
+        }
 
-  /* ===== UBICACIÓN ===== */
-  .ubicacion { background: linear-gradient(160deg,#E8F5E9,#E3F2FD); }
-  .ubicacion-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; margin-top:3rem; }
-  .horario-card { background:white; border-radius:24px; padding:2rem; box-shadow:var(--sombra); margin-bottom:1.5rem; }
-  .horario-card h4 { font-family:'Fredoka One',cursive; font-size:1.2rem; color:var(--texto); margin-bottom:1rem; }
-  .horario-row { display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px dashed #f0f0f0; font-size:0.87rem; font-weight:700; }
-  .horario-row:last-child { border-bottom:none; }
-  .horario-row .dia { color:var(--texto-suave); }
-  .horario-row .hora { color:var(--texto); }
-  .open-badge { background:#DCFCE7; color:#166534; font-size:0.7rem; font-weight:800; padding:2px 10px; border-radius:999px; }
-  .closed-badge { background:#FEE2E2; color:#991B1B; font-size:0.7rem; font-weight:800; padding:2px 10px; border-radius:999px; }
-  .dir-card { background:white; border-radius:24px; padding:2rem; box-shadow:var(--sombra); }
-  .dir-card h4 { font-family:'Fredoka One',cursive; font-size:1.2rem; color:var(--texto); margin-bottom:1rem; }
-  .dir-item { display:flex; gap:12px; align-items:flex-start; margin-bottom:1rem; }
-  .dir-item .di-icon { font-size:1.3rem; flex-shrink:0; margin-top:2px; }
-  .dir-item .di-label { font-size:0.7rem; font-weight:800; color:var(--texto-suave); text-transform:uppercase; letter-spacing:0.05em; }
-  .dir-item .di-val { font-size:0.9rem; font-weight:700; color:var(--texto); }
-  .map-embed { border-radius:20px; overflow:hidden; height:300px; background:#e0e0e0; box-shadow:var(--sombra); }
-  .map-embed iframe { width:100%;height:100%;border:none; }
+        .header-estado {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 0.9rem;
+            background: var(--tiza);
+            padding: 0.3rem 1rem 0.3rem 0.6rem;
+            border-radius: 40px;
+            border: 2px solid var(--corcho);
+            box-shadow: var(--sombra-papel);
+        }
+        .header-estado .led {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            display: inline-block;
+            flex-shrink: 0;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+        .header-estado .led.abierto {
+            background: #5e9b5e;
+            box-shadow: 0 0 8px #5e9b5e88;
+        }
+        .header-estado .led.cerrado {
+            background: #b55a5a;
+            box-shadow: 0 0 8px #b55a5a88;
+        }
 
-  /* ===== CONTACTO ===== */
-  .contacto { background:#FFFDF7; }
-  .contacto-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; margin-top:3rem; align-items:start; }
-  .contact-channels { display:flex; flex-direction:column; gap:1rem; }
-  .channel-btn {
-    display:flex; align-items:center; gap:1rem;
-    background:white; border-radius:20px; padding:1.25rem 1.5rem;
-    box-shadow:var(--sombra); text-decoration:none; color:var(--texto);
-    font-weight:700; transition:transform 0.2s, box-shadow 0.2s;
-    border: 2px solid transparent;
-  }
-  .channel-btn:hover { transform:translateX(6px); border-color:var(--amarillo); }
-  .channel-icon { width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;flex-shrink:0; }
-  .ch-green { background:#DCFCE7; }
-  .ch-blue { background:#DBEAFE; }
-  .ch-pink { background:#FCE7F3; }
-  .channel-text .ch-label { font-size:0.7rem; font-weight:800; color:var(--texto-suave); text-transform:uppercase; letter-spacing:0.05em; margin-bottom:2px; }
-  .channel-text .ch-val { font-size:1rem; font-weight:800; }
-  .form-card { background:white; border-radius:28px; padding:2.5rem; box-shadow:var(--sombra); }
-  .form-card h3 { font-family:'Fredoka One',cursive; font-size:1.5rem; color:var(--texto); margin-bottom:1.5rem; }
-  .form-group { margin-bottom:1.25rem; }
-  .form-group label { display:block; font-size:0.8rem; font-weight:800; color:var(--texto); margin-bottom:0.4rem; text-transform:uppercase; letter-spacing:0.04em; }
-  .form-group input, .form-group textarea, .form-group select {
-    width:100%; padding:12px 16px; border:2px solid #E5E7EB; border-radius:14px;
-    font-family:'Nunito',sans-serif; font-size:0.92rem; color:var(--texto);
-    outline:none; transition:border-color 0.2s; background:var(--blanco);
-  }
-  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color:var(--naranja); }
-  .form-group textarea { height:110px; resize:vertical; }
-  .btn-form { width:100%; padding:14px; background:var(--naranja); color:white; border:none; border-radius:999px; font-family:'Nunito',sans-serif; font-weight:800; font-size:1rem; cursor:pointer; transition:transform 0.2s, box-shadow 0.2s; box-shadow:0 6px 20px rgba(255,140,66,0.35); }
-  .btn-form:hover { transform:translateY(-2px); box-shadow:0 10px 28px rgba(255,140,66,0.5); }
-  .form-success { display:none; background:#DCFCE7; border-radius:14px; padding:1.25rem; text-align:center; color:#166534; font-weight:700; }
+        .header-nav {
+            display: flex;
+            gap: 0.2rem;
+            flex-wrap: wrap;
+            list-style: none;
+        }
+        .header-nav a {
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--texto);
+            padding: 0.4rem 0.9rem;
+            border-radius: 40px;
+            transition: background 0.2s, transform 0.15s;
+            border: 2px solid transparent;
+        }
+        .header-nav a:hover {
+            background: var(--amarillo-suave);
+            transform: scale(1.02);
+            border-color: var(--corcho);
+        }
+        .header-nav .cta {
+            background: var(--naranja-tiza);
+            color: #fff;
+            border-color: var(--corcho-oscuro);
+            box-shadow: 0 2px 8px rgba(232, 132, 58, 0.3);
+        }
+        .header-nav .cta:hover {
+            background: var(--rojo-crayon);
+            border-color: var(--rojo-crayon);
+        }
 
-  /* ===== FOOTER ===== */
-  footer {
-    background: var(--texto); color:white; padding:3rem 2rem 1.5rem;
-  }
-  .footer-inner { max-width:1100px; margin:0 auto; }
-  .footer-top { display:grid; grid-template-columns:2fr 1fr 1fr; gap:3rem; margin-bottom:2.5rem; }
-  .footer-brand { }
-  .footer-logo { display:flex; align-items:center; gap:12px; margin-bottom:1rem; text-decoration:none; }
-  .footer-logo img { height:50px;width:50px;object-fit:contain;border-radius:50%;border:3px solid var(--amarillo); }
-  .footer-logo-text { font-family:'Fredoka One',cursive; font-size:1.15rem; color:var(--amarillo); line-height:1.1; }
-  .footer-logo-text span { display:block; font-size:0.72rem; color:#a0aec0; font-family:'Nunito',sans-serif; font-weight:600; }
-  .footer-desc { font-size:0.85rem; color:#a0aec0; line-height:1.7; font-weight:600; }
-  .footer-col h5 { font-family:'Fredoka One',cursive; font-size:1rem; color:var(--amarillo); margin-bottom:1rem; }
-  .footer-col ul { list-style:none; }
-  .footer-col ul li { margin-bottom:0.5rem; }
-  .footer-col ul li a { color:#a0aec0; text-decoration:none; font-size:0.85rem; font-weight:600; transition:color 0.2s; }
-  .footer-col ul li a:hover { color:var(--amarillo); }
-  .footer-col p { font-size:0.85rem; color:#a0aec0; font-weight:600; line-height:1.7; }
-  .footer-bottom {
-    border-top:1px solid rgba(255,255,255,0.1); padding-top:1.5rem;
-    display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;
-  }
-  .footer-bottom p { font-size:0.78rem; color:#718096; font-weight:600; }
-  .footer-credits a { color:var(--amarillo); text-decoration:none; font-weight:800; }
-  .footer-credits a:hover { text-decoration:underline; }
-  .footer-badges { display:flex; gap:0.5rem; flex-wrap:wrap; }
-  .footer-badge { font-size:0.7rem; font-weight:800; padding:3px 10px; border-radius:999px; }
-  .fb-green { background:#DCFCE7; color:#166534; }
-  .fb-blue { background:#DBEAFE; color:#1E40AF; }
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            padding: 100px 1.5rem 4rem;
+            display: flex;
+            align-items: center;
+            background: var(--papel);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 10% 20%, rgba(245, 217, 143, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 90% 80%, rgba(181, 211, 168, 0.15) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        .hero-grid {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            width: 100%;
+        }
 
-  /* ===== DECORATIVE STARS ===== */
-  .stars { position:absolute; pointer-events:none; }
-  .star { position:absolute; animation:twinkle 2s ease-in-out infinite; }
-  @keyframes twinkle { 0%,100%{opacity:0.3;transform:scale(1)} 50%{opacity:1;transform:scale(1.3)} }
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Caveat', cursive;
+            font-size: 1.2rem;
+            font-weight: 700;
+            background: var(--amarillo-suave);
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px 12px 40px 12px;
+            border: 2px dashed var(--corcho);
+            transform: rotate(-0.5deg);
+            margin-bottom: 1rem;
+            color: var(--rojo-crayon);
+        }
+        .hero-badge .puntito {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #5e9b5e;
+            display: inline-block;
+            animation: latido 1.6s ease-in-out infinite;
+        }
+        @keyframes latido {
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.5);
+            }
+        }
 
-  /* ===== WHATSAPP FLOAT ===== */
-  .wa-float {
-    position:fixed; bottom:24px; right:24px; z-index:999;
-    width:60px;height:60px;border-radius:50%;
-    background:#25D366; display:flex;align-items:center;justify-content:center;
-    font-size:1.8rem; text-decoration:none; color:white;
-    box-shadow:0 8px 28px rgba(37,211,102,0.5);
-    animation:wa-bounce 2s ease-in-out infinite;
-  }
-  @keyframes wa-bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
-  .wa-float:hover { transform:scale(1.1) !important; animation:none; }
+        .hero h1 {
+            font-family: 'Caveat', cursive;
+            font-size: clamp(2.6rem, 6vw, 4.2rem);
+            font-weight: 700;
+            color: var(--texto);
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+        .hero h1 em {
+            color: var(--naranja-tiza);
+            font-style: normal;
+            border-bottom: 6px dotted var(--amarillo-suave);
+        }
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--texto-claro);
+            max-width: 500px;
+            margin-bottom: 1.8rem;
+        }
 
-  /* ===== RESPONSIVE ===== */
-  @media(max-width:768px){
-    .nav-links { display:none; }
-    .hero-content { grid-template-columns:1fr; text-align:center; }
-    .hero-visual { display:none; }
-    .hero-trust { justify-content:center; }
-    .hero-btns { justify-content:center; }
-    .nosotros-grid, .contacto-grid, .ubicacion-grid { grid-template-columns:1fr; }
-    .niveles-grid { grid-template-columns:1fr; }
-    .inst-grid { grid-template-columns:1fr; }
-    .value-cards { grid-template-columns:1fr; }
-    .trust-divider { display:none; }
-    .footer-top { grid-template-columns:1fr; }
-    .inclusion-inner { grid-template-columns:1fr; text-align:center; }
-    .footer-bottom { flex-direction:column; text-align:center; }
-  }
+        .hero-botones {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            font-size: 0.95rem;
+            padding: 0.7rem 1.8rem;
+            border-radius: 60px;
+            text-decoration: none;
+            border: 3px solid transparent;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--naranja-tiza);
+            color: #fff;
+            border-color: var(--corcho-oscuro);
+            box-shadow: 0 4px 12px rgba(232, 132, 58, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 24px rgba(232, 132, 58, 0.4);
+            background: var(--rojo-crayon);
+        }
+        .btn-secundario {
+            background: var(--tiza);
+            color: var(--texto);
+            border-color: var(--corcho);
+        }
+        .btn-secundario:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: var(--amarillo-suave);
+            border-color: var(--corcho-oscuro);
+        }
 
-  /* ===== SCROLL REVEAL ===== */
-  .reveal { opacity:0; transform:translateY(30px); transition:opacity 0.6s ease, transform 0.6s ease; }
-  .reveal.visible { opacity:1; transform:translateY(0); }
-</style>
+        .hero-confianza {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .hero-confianza span {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: var(--tiza);
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: 700;
+            font-size: 0.8rem;
+            border: 2px solid var(--corcho);
+            box-shadow: var(--sombra-papel);
+        }
+
+        /* Ilustración hero */
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+        .hero-circulo {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--amarillo-suave), var(--corcho));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid var(--tiza);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        .hero-circulo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .hero-tarjeta {
+            position: absolute;
+            background: var(--tiza);
+            border-radius: 20px 8px 20px 8px;
+            padding: 0.5rem 1rem;
+            box-shadow: var(--sombra-papel);
+            border: 3px solid var(--corcho);
+            font-weight: 700;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            animation: flotar 5s ease-in-out infinite;
+            white-space: nowrap;
+        }
+        .hero-tarjeta .icono {
+            font-size: 1.4rem;
+        }
+        .hero-tarjeta .etiqueta {
+            font-weight: 600;
+            color: var(--texto-claro);
+            font-size: 0.6rem;
+            display: block;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .tarjeta-1 {
+            top: 0;
+            right: -10px;
+            animation-delay: 0s;
+        }
+        .tarjeta-2 {
+            bottom: 20px;
+            left: -20px;
+            animation-delay: 1.8s;
+        }
+        .tarjeta-3 {
+            top: 45%;
+            right: -30px;
+            animation-delay: 3.2s;
+        }
+        @keyframes flotar {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ===== BARRA DE CONFIANZA ===== */
+        .barra-confianza {
+            background: var(--texto);
+            padding: 2rem 1.5rem;
+        }
+        .barra-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+        .confianza-item {
+            text-align: center;
+        }
+        .confianza-num {
+            font-family: 'Caveat', cursive;
+            font-size: 2.6rem;
+            font-weight: 700;
+            color: var(--amarillo-suave);
+            line-height: 1;
+        }
+        .confianza-label {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: #b8a99a;
+            letter-spacing: 0.04em;
+        }
+        .confianza-divider {
+            width: 2px;
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* ===== NOSOTROS ===== */
+        .nosotros {
+            padding: 5rem 1.5rem;
+            background: var(--papel);
+        }
+        .nosotros-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2.5rem;
+            align-items: center;
+        }
+        .nosotros-texto p {
+            font-size: 1rem;
+            color: var(--texto-claro);
+            font-weight: 600;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+        .cita-destacada {
+            background: var(--tiza);
+            border-left: 8px solid var(--corcho);
+            border-radius: 0 20px 20px 0;
+            padding: 1.2rem 1.8rem;
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--rojo-crayon);
+            margin-top: 1.5rem;
+            box-shadow: var(--sombra-papel);
+            transform: rotate(-0.5deg);
+        }
+
+        .valores-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        .valor-card {
+            background: var(--tiza);
+            border-radius: 24px 8px 24px 8px;
+            padding: 1.2rem;
+            border: 3px solid var(--corcho);
+            box-shadow: var(--sombra-papel);
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .valor-card:hover {
+            transform: translateY(-4px) rotate(0.5deg);
+            border-color: var(--naranja-tiza);
+        }
+        .valor-card .icono {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 0.3rem;
+        }
+        .valor-card h4 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.3rem;
+            color: var(--texto);
+        }
+        .valor-card p {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--texto-claro);
+        }
+
+        /* ===== INCLUSIÓN ===== */
+        .inclusion {
+            background: var(--naranja-tiza);
+            padding: 3.5rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .inclusion::before {
+            content: '♿';
+            position: absolute;
+            font-size: 12rem;
+            opacity: 0.06;
+            right: -30px;
+            bottom: -40px;
+            transform: rotate(10deg);
+        }
+        .inclusion-inner {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 2.5rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+        .inclusion-icono {
+            font-size: 4.5rem;
+        }
+        .inclusion h2 {
+            font-family: 'Caveat', cursive;
+            font-size: 2.2rem;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+        .inclusion p {
+            color: rgba(255, 255, 255, 0.92);
+            font-weight: 600;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+        .inclusion-tags {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+        .inclusion-tag {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.75rem;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* ===== NIVELES ===== */
+        .niveles {
+            padding: 5rem 1.5rem;
+            background: var(--tiza);
+        }
+        .niveles-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-top: 2.5rem;
+        }
+        .nivel-card {
+            background: var(--papel);
+            border-radius: 32px 12px 32px 12px;
+            padding: 2rem 1.5rem;
+            border: 4px solid var(--corcho);
+            box-shadow: var(--sombra-papel);
+            transition: transform 0.25s, box-shadow 0.25s;
+            text-align: center;
+            position: relative;
+        }
+        .nivel-card:hover {
+            transform: translateY(-8px) rotate(-0.5deg);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08);
+        }
+        .nivel-card .emoji {
+            font-size: 3.6rem;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+        .nivel-card h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.8rem;
+            color: var(--texto);
+        }
+        .nivel-card .edad {
+            display: inline-block;
+            font-weight: 700;
+            font-size: 0.7rem;
+            background: var(--amarillo-suave);
+            padding: 0.1rem 1rem;
+            border-radius: 40px;
+            margin-bottom: 0.8rem;
+            border: 2px solid var(--corcho);
+        }
+        .nivel-card p {
+            font-size: 0.9rem;
+            color: var(--texto-claro);
+            font-weight: 600;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .nivel-lista {
+            list-style: none;
+            text-align: left;
+        }
+        .nivel-lista li {
+            font-weight: 700;
+            font-size: 0.8rem;
+            padding: 0.2rem 0;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+        }
+        .nivel-lista li::before {
+            content: '✧';
+            color: var(--naranja-tiza);
+            font-size: 1.2rem;
+        }
+        .nivel-card:nth-child(1) .nivel-lista li::before {
+            color: var(--naranja-tiza);
+        }
+        .nivel-card:nth-child(2) .nivel-lista li::before {
+            color: var(--azul-acuarela);
+        }
+        .nivel-card:nth-child(3) .nivel-lista li::before {
+            color: var(--verde-pastel);
+        }
+        .nivel-card:nth-child(1) {
+            border-top: 8px solid var(--naranja-tiza);
+        }
+        .nivel-card:nth-child(2) {
+            border-top: 8px solid var(--azul-acuarela);
+        }
+        .nivel-card:nth-child(3) {
+            border-top: 8px solid var(--verde-pastel);
+        }
+
+        /* ===== INSTALACIONES ===== */
+        .instalaciones {
+            padding: 5rem 1.5rem;
+            background: var(--papel);
+        }
+        .inst-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.8rem;
+            margin-top: 2.5rem;
+        }
+        .inst-card {
+            background: var(--tiza);
+            border-radius: 32px 8px 32px 8px;
+            overflow: hidden;
+            border: 4px solid var(--corcho);
+            box-shadow: var(--sombra-papel);
+            transition: transform 0.25s;
+        }
+        .inst-card:hover {
+            transform: scale(1.02) rotate(0.5deg);
+        }
+        .inst-img {
+            height: 200px;
+            background: var(--corcho);
+            overflow: hidden;
+        }
+        .inst-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .inst-card:hover .inst-img img {
+            transform: scale(1.06);
+        }
+        .inst-info {
+            padding: 1.2rem 1.5rem 1.5rem;
+        }
+        .inst-info h4 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.5rem;
+            color: var(--texto);
+        }
+        .inst-info p {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--texto-claro);
+        }
+
+        /* ===== UBICACIÓN ===== */
+        .ubicacion {
+            padding: 5rem 1.5rem;
+            background: var(--tiza);
+        }
+        .ubicacion-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2.5rem;
+            align-items: start;
+        }
+        .horario-card {
+            background: var(--papel);
+            border-radius: 32px 8px 32px 8px;
+            padding: 2rem;
+            border: 4px solid var(--corcho);
+            box-shadow: var(--sombra-papel);
+            margin-bottom: 1.5rem;
+        }
+        .horario-card h4 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: var(--texto);
+            margin-bottom: 1rem;
+        }
+        .horario-fila {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 2px dashed var(--corcho);
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+        .horario-fila:last-child {
+            border-bottom: none;
+        }
+        .horario-fila .dia {
+            color: var(--texto-claro);
+        }
+        .horario-fila .hora {
+            color: var(--texto);
+        }
+        .badge-abierto {
+            background: #d4edda;
+            color: #1e6b3b;
+            font-weight: 700;
+            font-size: 0.65rem;
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+        }
+        .badge-cerrado {
+            background: #f8dddd;
+            color: #a14d4d;
+            font-weight: 700;
+            font-size: 0.65rem;
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+        }
+
+        .direccion-card {
+            background: var(--papel);
+            border-radius: 32px 8px 32px 8px;
+            padding: 2rem;
+            border: 4px solid var(--corcho);
+            box-shadow: var(--sombra-papel);
+        }
+        .direccion-card h4 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: var(--texto);
+            margin-bottom: 1rem;
+        }
+        .dir-item {
+            display: flex;
+            gap: 0.8rem;
+            align-items: flex-start;
+            margin-bottom: 0.8rem;
+        }
+        .dir-item .icono {
+            font-size: 1.4rem;
+        }
+        .dir-item .label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--texto-claro);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .dir-item .valor {
+            font-weight: 700;
+            color: var(--texto);
+        }
+        .mapa {
+            border-radius: 24px 8px 24px 8px;
+            overflow: hidden;
+            height: 260px;
+            border: 4px solid var(--corcho);
+            margin-top: 1rem;
+        }
+        .mapa iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ===== CONTACTO ===== */
+        .contacto {
+            padding: 5rem 1.5rem;
+            background: var(--papel);
+        }
+        .contacto-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 2.5rem;
+            align-items: start;
+        }
+        .canales {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .canal-btn {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            background: var(--tiza);
+            border-radius: 60px 12px 60px 12px;
+            padding: 1rem 1.5rem;
+            border: 4px solid var(--corcho);
+            box-shadow: var(--sombra-papel);
+            text-decoration: none;
+            color: var(--texto);
+            font-weight: 700;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+        .canal-btn:hover {
+            transform: translateX(6px) scale(1.02);
+            border-color: var(--naranja-tiza);
+        }
+        .canal-icono {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            flex-shrink: 0;
+            background: var(--amarillo-suave);
+            border: 2px solid var(--corcho);
+        }
+        .canal-texto .label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--texto-claro);
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .canal-texto .valor {
+            font-size: 1rem;
+            font-weight: 800;
+        }
+
+        .form-card {
+            background: var(--tiza);
+            border-radius: 32px 8px 32px 8px;
+            padding: 2.5rem;
+            border: 4px solid var(--corcho);
+            box-shadow: var(--sombra-papel);
+        }
+        .form-card h3 {
+            font-family: 'Caveat', cursive;
+            font-size: 2rem;
+            color: var(--texto);
+            margin-bottom: 1.5rem;
+        }
+        .form-grupo {
+            margin-bottom: 1.2rem;
+        }
+        .form-grupo label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.8rem;
+            color: var(--texto);
+            margin-bottom: 0.2rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+        .form-grupo input,
+        .form-grupo textarea,
+        .form-grupo select {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border: 3px solid var(--corcho);
+            border-radius: 20px 4px 20px 4px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.95rem;
+            background: var(--papel);
+            color: var(--texto);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+        .form-grupo input:focus,
+        .form-grupo textarea:focus,
+        .form-grupo select:focus {
+            border-color: var(--naranja-tiza);
+        }
+        .form-grupo textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        .btn-form {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--naranja-tiza);
+            color: #fff;
+            border: 4px solid var(--corcho-oscuro);
+            border-radius: 60px 12px 60px 12px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+            box-shadow: 0 4px 12px rgba(232, 132, 58, 0.25);
+        }
+        .btn-form:hover {
+            transform: translateY(-3px) scale(1.02);
+            background: var(--rojo-crayon);
+            box-shadow: 0 8px 24px rgba(232, 132, 58, 0.35);
+        }
+        .form-success {
+            display: none;
+            background: #d4edda;
+            border-radius: 20px 4px 20px 4px;
+            padding: 1.2rem;
+            text-align: center;
+            font-weight: 700;
+            color: #1e6b3b;
+            border: 3px solid #8bbf8b;
+            margin-top: 1rem;
+        }
+        .form-success.mostrar {
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--texto);
+            color: #d6cdc0;
+            padding: 3rem 1.5rem 1.5rem;
+        }
+        .footer-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 2.5rem;
+            margin-bottom: 2.5rem;
+        }
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 0.8rem;
+        }
+        .footer-logo img {
+            height: 50px;
+            width: 50px;
+            object-fit: contain;
+            border-radius: 50%;
+            border: 3px solid var(--corcho);
+            background: var(--tiza);
+        }
+        .footer-logo-texto {
+            font-family: 'Caveat', cursive;
+            font-size: 1.6rem;
+            color: var(--amarillo-suave);
+            line-height: 1.1;
+        }
+        .footer-logo-texto span {
+            display: block;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 0.7rem;
+            color: #b8a99a;
+            font-weight: 600;
+        }
+        .footer-desc {
+            font-size: 0.85rem;
+            color: #b8a99a;
+            font-weight: 600;
+            line-height: 1.7;
+        }
+        .footer-col h5 {
+            font-family: 'Caveat', cursive;
+            font-size: 1.4rem;
+            color: var(--amarillo-suave);
+            margin-bottom: 0.8rem;
+        }
+        .footer-col ul {
+            list-style: none;
+        }
+        .footer-col ul li {
+            margin-bottom: 0.4rem;
+        }
+        .footer-col ul li a {
+            color: #b8a99a;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.85rem;
+            transition: color 0.2s;
+        }
+        .footer-col ul li a:hover {
+            color: var(--amarillo-suave);
+        }
+
+        .footer-bottom {
+            border-top: 2px solid rgba(255, 255, 255, 0.06);
+            padding-top: 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .footer-bottom p {
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #887a6b;
+        }
+        .footer-credits a {
+            color: var(--amarillo-suave);
+            text-decoration: none;
+            font-weight: 800;
+            border-bottom: 2px dotted var(--amarillo-suave);
+        }
+        .footer-credits a:hover {
+            color: #fff;
+            border-bottom-color: #fff;
+        }
+
+        /* ===== WHATSAPP FLOTANTE ===== */
+        .wa-float {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 999;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #25d366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            text-decoration: none;
+            color: #fff;
+            box-shadow: 0 6px 24px rgba(37, 211, 102, 0.4);
+            border: 4px solid #fff;
+            transition: transform 0.2s;
+            animation: wa-flotar 2.4s ease-in-out infinite;
+        }
+        .wa-float:hover {
+            transform: scale(1.12);
+            animation: none;
+        }
+        @keyframes wa-flotar {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 900px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-botones {
+                justify-content: center;
+            }
+            .hero-confianza {
+                justify-content: center;
+            }
+            .hero-visual {
+                display: none;
+            }
+            .nosotros-grid,
+            .contacto-grid,
+            .ubicacion-grid {
+                grid-template-columns: 1fr;
+            }
+            .niveles-grid,
+            .inst-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .valores-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-top {
+                grid-template-columns: 1fr;
+            }
+            .inclusion-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .header-nav {
+                gap: 0.1rem;
+            }
+            .header-nav a {
+                font-size: 0.7rem;
+                padding: 0.2rem 0.6rem;
+            }
+            .header-estado {
+                font-size: 0.75rem;
+                padding: 0.2rem 0.8rem 0.2rem 0.4rem;
+            }
+        }
+        @media (max-width: 600px) {
+            .niveles-grid,
+            .inst-grid {
+                grid-template-columns: 1fr;
+            }
+            .valores-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            .header-nombre {
+                font-size: 1.2rem;
+            }
+            .header-logo img {
+                height: 38px;
+                width: 38px;
+            }
+            .header-estado {
+                font-size: 0.65rem;
+                padding: 0.1rem 0.6rem 0.1rem 0.3rem;
+            }
+            .header-estado .led {
+                width: 10px;
+                height: 10px;
+            }
+        }
+
+        /* ===== REVELACIÓN SCROLL ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
 </head>
 <body>
 
-<!-- WhatsApp flotante -->
-<a class="wa-float" href="https://wa.me/56582218116?text=Hola!%20Quisiera%20información%20sobre%20el%20Jardín%20Infantil%20San%20Nicolás." target="_blank" title="Escríbenos por WhatsApp">💬</a>
+    <!-- ===== WHATSAPP FLOTANTE ===== -->
+    <a class="wa-float" href="https://wa.me/56582218116?text=Hola!%20Quisiera%20informaci%C3%B3n%20sobre%20el%20Jard%C3%ADn%20Infantil%20San%20Nicol%C3%A1s." target="_blank" title="Escríbenos por WhatsApp">💬</a>
 
-<!-- NAVBAR -->
-<nav>
-  <a class="nav-logo" href="#inicio">
-    <img src="https://jisanicolas.online/imagenes/logo.png" alt="Logo San Nicolás" onerror="this.style.display='none'">
-    <div class="nav-logo-text">San Nicolás<span>Jardín Infantil · Arica</span></div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#nosotros">Nosotros</a></li>
-    <li><a href="#niveles">Niveles</a></li>
-    <li><a href="#instalaciones">Instalaciones</a></li>
-    <li><a href="#ubicacion">Ubicación</a></li>
-    <li><a href="#contacto" class="nav-cta">Contáctanos</a></li>
-  </ul>
-</nav>
-
-<!-- HERO -->
-<section class="hero" id="inicio">
-  <div class="hero-bg-shapes">
-    <div class="shape shape-1"></div>
-    <div class="shape shape-2"></div>
-    <div class="shape shape-3"></div>
-    <div class="shape shape-4"></div>
-  </div>
-  <div class="hero-content">
-    <div>
-      <div class="hero-badge"><span class="dot"></span>¡Matrículas abiertas 2026!</div>
-      <h1>Donde los niños<br>aprenden con <em>amor</em> 🌟</h1>
-      <p>35 años formando a los niños y niñas de Arica con dedicación, valores y alegría. Un espacio seguro donde cada pequeño puede crecer a su ritmo.</p>
-      <div class="hero-btns">
-        <a href="#contacto" class="btn-primary">🎒 Inscribe a tu hijo/a</a>
-        <a href="#nosotros" class="btn-secondary">📖 Conoce más</a>
-      </div>
-      <div class="hero-trust">
-        <div class="trust-pill"><span class="icon">✅</span> Educación inclusiva</div>
-        <div class="trust-pill"><span class="icon">🏅</span> 35 años de experiencia</div>
-        <div class="trust-pill"><span class="icon">💛</span> Ambiente familiar</div>
-      </div>
-    </div>
-    <div class="hero-visual">
-      <div class="hero-img-wrapper">
-        <div class="hero-img-circle">
-          <img src="https://jisanicolas.online/imagenes/entrada.jpg" alt="Jardín San Nicolás" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'300\' height=\'300\'%3E%3Crect fill=\'%23FFD94A\' width=\'300\' height=\'300\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' font-size=\'80\' text-anchor=\'middle\' dominant-baseline=\'middle\'%3E🏫%3C/text%3E%3C/svg%3E'">
-        </div>
-        <div class="hero-float-card card-1">
-          <span class="fc-icon">⭐</span>
-          <div><span class="fc-label">Confianza de familias</span>+200 familias atendidas</div>
-        </div>
-        <div class="hero-float-card card-2">
-          <span class="fc-icon">🎨</span>
-          <div><span class="fc-label">Actividades lúdicas</span>Aprender jugando</div>
-        </div>
-        <div class="hero-float-card card-3">
-          <span class="fc-icon">💚</span>
-          <div><span class="fc-label">Inclusión real</span>NEE atendidas</div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- TRUST BAR -->
-<div class="trust-bar">
-  <div class="trust-bar-inner">
-    <div class="trust-item">
-      <div class="trust-num">35+</div>
-      <div class="trust-label">Años de experiencia</div>
-    </div>
-    <div class="trust-divider"></div>
-    <div class="trust-item">
-      <div class="trust-num">200+</div>
-      <div class="trust-label">Familias que confían en nosotros</div>
-    </div>
-    <div class="trust-divider"></div>
-    <div class="trust-item">
-      <div class="trust-num">4</div>
-      <div class="trust-label">Niveles educativos</div>
-    </div>
-    <div class="trust-divider"></div>
-    <div class="trust-item">
-      <div class="trust-num">100%</div>
-      <div class="trust-label">Educación inclusiva</div>
-    </div>
-    <div class="trust-divider"></div>
-    <div class="trust-item">
-      <div class="trust-num">8am</div>
-      <div class="trust-label">Apertura diaria</div>
-    </div>
-  </div>
-</div>
-
-<!-- NOSOTROS -->
-<section class="nosotros" id="nosotros">
-  <div class="section-inner">
-    <div class="reveal">
-      <span class="section-tag">🏡 Sobre Nosotros</span>
-      <h2 class="section-title">Un hogar lejos del <em>hogar</em></h2>
-      <p class="section-sub">Desde 1991, el Jardín Infantil San Nicolás ha sido el primer espacio de aprendizaje de cientos de niños en Arica.</p>
-    </div>
-    <div class="nosotros-grid">
-      <div class="reveal">
-        <p>Con <strong>más de 35 años de experiencia</strong> en Arica, somos un jardín infantil comprometido con el desarrollo integral de cada niño y niña. Creemos que los primeros años de vida son fundamentales para construir una base sólida de aprendizaje, afecto y valores.</p>
-        <p>Nuestro equipo de educadoras y técnicos en párvulos trabaja con amor y dedicación cada día para que tu hijo/a se sienta seguro, feliz y motivado a aprender.</p>
-        <div class="highlight-box">
-          💡 "Crecemos juntos en valores" — nuestra promesa a cada familia que nos elige.
-        </div>
-      </div>
-      <div class="value-cards reveal">
-        <div class="value-card">
-          <span class="vc-icon">💛</span>
-          <h4>Amor y dedicación</h4>
-          <p>Cada niño recibe atención personalizada y cariñosa.</p>
-        </div>
-        <div class="value-card">
-          <span class="vc-icon">🌈</span>
-          <h4>Inclusión y respeto</h4>
-          <p>Valoramos la diversidad y atendemos necesidades especiales.</p>
-        </div>
-        <div class="value-card">
-          <span class="vc-icon">🌱</span>
-          <h4>Desarrollo integral</h4>
-          <p>Fomentamos el crecimiento emocional, social y cognitivo.</p>
-        </div>
-        <div class="value-card">
-          <span class="vc-icon">👨‍👩‍👧</span>
-          <h4>Compromiso familiar</h4>
-          <p>Las familias son parte activa de nuestra comunidad.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- INCLUSIÓN ESPECIAL -->
-<div class="inclusion">
-  <div class="inclusion-inner">
-    <div class="inclusion-icon">♿</div>
-    <div>
-      <h2>Educación Inclusiva y Especializada</h2>
-      <p>Atendemos niños y niñas con <strong>necesidades educativas especiales</strong>, incluyendo trastornos motores. Contamos con infraestructura adaptada, salas de usos múltiples y talleres lúdicos diseñados para garantizar que todos puedan aprender y disfrutar plenamente.</p>
-      <div class="inclusion-tags">
-        <span class="inclusion-tag">🏃 Trastornos motores</span>
-        <span class="inclusion-tag">🧠 NEE</span>
-        <span class="inclusion-tag">🎭 Talleres lúdicos</span>
-        <span class="inclusion-tag">🏫 Salas adaptadas</span>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- NIVELES -->
-<section class="niveles" id="niveles">
-  <div class="section-inner">
-    <div class="reveal">
-      <span class="section-tag">🎓 Nuestros Niveles</span>
-      <h2 class="section-title">Un nivel para cada <em>etapa</em></h2>
-      <p class="section-sub">Desde los más pequeñitos hasta la preparación para la enseñanza básica. Cada nivel está diseñado con amor y método.</p>
-    </div>
-    <div class="niveles-grid">
-      <div class="nivel-card c1 reveal">
-        <span class="nivel-emoji">👶</span>
-        <h3>Medio Menor</h3>
-        <span class="nivel-edad">1 a 2 años</span>
-        <p>Descubrimiento del entorno y desarrollo de habilidades sociales básicas en un ambiente seguro y estimulante.</p>
-        <ul class="nivel-features">
-          <li>Juego exploratorio</li>
-          <li>Psicomotricidad</li>
-          <li>Primeros hábitos</li>
-        </ul>
-      </div>
-      <div class="nivel-card c2 reveal">
-        <span class="nivel-emoji">🧒</span>
-        <h3>Medio Mayor</h3>
-        <span class="nivel-edad">3 a 4 años</span>
-        <p>Fortalecimiento de la autonomía y desarrollo del lenguaje a través del juego simbólico y la expresión creativa.</p>
-        <ul class="nivel-features">
-          <li>Comunicación verbal</li>
-          <li>Expresión artística</li>
-          <li>Juego simbólico</li>
-        </ul>
-      </div>
-      <div class="nivel-card c3 reveal">
-        <span class="nivel-emoji">🎒</span>
-        <h3>Pre-Kínder y Kínder</h3>
-        <span class="nivel-edad">4 a 6 años</span>
-        <p>Preparación integral para la transición exitosa a la educación básica, con foco en habilidades académicas y sociales.</p>
-        <ul class="nivel-features">
-          <li>Lectoescritura inicial</li>
-          <li>Razonamiento matemático</li>
-          <li>Autonomía personal</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- INSTALACIONES -->
-<section class="instalaciones" id="instalaciones">
-  <div class="section-inner">
-    <div class="reveal">
-      <span class="section-tag">🏫 Instalaciones</span>
-      <h2 class="section-title">Espacios pensados para <em>ellos</em></h2>
-      <p class="section-sub">Ambientes seguros, coloridos y estimulantes donde los niños se sienten a gusto y aprenden mejor.</p>
-    </div>
-    <div class="inst-grid">
-      <div class="inst-card reveal">
-        <div class="inst-img">
-          <img src="https://jisanicolas.online/imagenes/entrada.jpg" alt="Entrada Principal" onerror="this.parentElement.style.background='linear-gradient(135deg,#FFD94A,#FF8C42)'; this.style.display='none'">
-        </div>
-        <div class="inst-info">
-          <h4>🚪 Entrada Principal</h4>
-          <p>Acceso seguro y amigable a nuestro jardín en Arica. Diseñado para recibir a cada familia con calidez.</p>
-        </div>
-      </div>
-      <div class="inst-card reveal">
-        <div class="inst-img">
-          <img src="https://jisanicolas.online/imagenes/aula.jpg" alt="Nuestras Aulas" onerror="this.parentElement.style.background='linear-gradient(135deg,#4ECDC4,#60A5FA)'; this.style.display='none'">
-        </div>
-        <div class="inst-info">
-          <h4>📚 Nuestras Aulas</h4>
-          <p>Espacios amplios y preparados pedagógicamente para potenciar el aprendizaje y la creatividad.</p>
-        </div>
-      </div>
-      <div class="inst-card reveal">
-        <div class="inst-img">
-          <img src="https://jisanicolas.online/imagenes/juegos.jpg" alt="Áreas de Juego" onerror="this.parentElement.style.background='linear-gradient(135deg,#95E06C,#4ECDC4)'; this.style.display='none'">
-        </div>
-        <div class="inst-info">
-          <h4>⛹️ Áreas de Juego</h4>
-          <p>Patio seguro y equipado para la recreación, el desarrollo motor y el juego libre en un ambiente protegido.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- UBICACIÓN -->
-<section class="ubicacion" id="ubicacion">
-  <div class="section-inner">
-    <div class="reveal">
-      <span class="section-tag">📍 Cómo Llegar</span>
-      <h2 class="section-title">Visítanos en <em>Arica</em></h2>
-      <p class="section-sub">Estamos ubicados en un lugar accesible y seguro para todas las familias de Arica.</p>
-    </div>
-    <div class="ubicacion-grid">
-      <div class="reveal">
-        <div class="horario-card">
-          <h4>🕐 Horarios de Atención</h4>
-          <div class="horario-row"><span class="dia">Lunes</span><span class="hora">08:00 – 18:00 <span class="open-badge">Abierto</span></span></div>
-          <div class="horario-row"><span class="dia">Martes</span><span class="hora">08:00 – 18:00 <span class="open-badge">Abierto</span></span></div>
-          <div class="horario-row"><span class="dia">Miércoles</span><span class="hora">08:00 – 18:00 <span class="open-badge">Abierto</span></span></div>
-          <div class="horario-row"><span class="dia">Jueves</span><span class="hora">08:00 – 18:00 <span class="open-badge">Abierto</span></span></div>
-          <div class="horario-row"><span class="dia">Viernes</span><span class="hora">08:00 – 18:00 <span class="open-badge">Abierto</span></span></div>
-          <div class="horario-row"><span class="dia">Sábado</span><span class="hora"><span class="closed-badge">Cerrado</span></span></div>
-          <div class="horario-row"><span class="dia">Domingo</span><span class="hora"><span class="closed-badge">Cerrado</span></span></div>
-        </div>
-        <div class="dir-card">
-          <h4>📌 Información de Contacto</h4>
-          <div class="dir-item">
-            <span class="di-icon">📍</span>
-            <div><div class="di-label">Dirección</div><div class="di-val">Pje. Simón Molinares 3022, Arica, Chile</div></div>
-          </div>
-          <div class="dir-item">
-            <span class="di-icon">📞</span>
-            <div><div class="di-label">Teléfono</div><div class="di-val">(58) 221 8116</div></div>
-          </div>
-          <div class="dir-item">
-            <span class="di-icon">✉️</span>
-            <div><div class="di-label">Correo</div><div class="di-val">ji-sannicolas@hotmail.com</div></div>
-          </div>
-          <div class="dir-item">
-            <span class="di-icon">💬</span>
-            <div><div class="di-label">WhatsApp</div><div class="di-val">+56 58 221 8116</div></div>
-          </div>
-        </div>
-      </div>
-      <div class="reveal">
-        <div class="map-embed">
-          <iframe
-            src="https://maps.google.com/maps?q=Pje.+Sim%C3%B3n+Molinares+3022,+Arica,+Chile&output=embed"
-            allowfullscreen
-            loading="lazy"
-            title="Ubicación Jardín Infantil San Nicolás">
-          </iframe>
-        </div>
-        <div style="margin-top:1rem;">
-          <a href="https://maps.google.com/maps?q=Pje.+Simón+Molinares+3022,+Arica,+Chile" target="_blank" class="btn-primary" style="display:inline-flex;width:100%;justify-content:center;margin-top:0.5rem;">🗺️ Abrir en Google Maps</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACTO -->
-<section class="contacto" id="contacto">
-  <div class="section-inner">
-    <div class="reveal">
-      <span class="section-tag">✉️ Contáctanos</span>
-      <h2 class="section-title">¡Hablemos! Estamos para <em>ayudarte</em></h2>
-      <p class="section-sub">¿Tienes preguntas sobre niveles, matrículas o necesidades especiales? Contáctanos y te respondemos a la brevedad.</p>
-    </div>
-    <div class="contacto-grid">
-      <div class="reveal">
-        <div class="contact-channels">
-          <a href="https://wa.me/56582218116?text=Hola!%20Quisiera%20información%20sobre%20el%20Jardín%20Infantil%20San%20Nicolás." target="_blank" class="channel-btn">
-            <div class="channel-icon ch-green">💬</div>
-            <div class="channel-text">
-              <div class="ch-label">WhatsApp (respuesta rápida)</div>
-              <div class="ch-val">+56 58 221 8116</div>
+    <!-- ===== HEADER ===== -->
+    <header>
+        <a class="header-logo" href="#inicio">
+            <img src="https://jisanicolas.online/imagenes/logo.png" alt="Logo San Nicolás" onerror="this.style.display='none'" />
+            <div class="header-nombre">
+                San Nicolás
+                <span>Jardín Infantil · Arica</span>
             </div>
-          </a>
-          <a href="tel:+56582218116" class="channel-btn">
-            <div class="channel-icon ch-blue">📞</div>
-            <div class="channel-text">
-              <div class="ch-label">Llámanos directamente</div>
-              <div class="ch-val">(58) 221 8116</div>
-            </div>
-          </a>
-          <a href="mailto:ji-sannicolas@hotmail.com" class="channel-btn">
-            <div class="channel-icon ch-pink">✉️</div>
-            <div class="channel-text">
-              <div class="ch-label">Correo electrónico</div>
-              <div class="ch-val">ji-sannicolas@hotmail.com</div>
-            </div>
-          </a>
-        </div>
-        <div style="margin-top:2rem;background:linear-gradient(135deg,#FFF9E0,#FFECB3);border-radius:20px;padding:1.5rem;border-left:5px solid var(--amarillo);">
-          <p style="font-weight:800;color:#7c5c00;font-size:0.9rem;">⏰ Horario de atención telefónica</p>
-          <p style="font-size:0.85rem;color:#a07830;margin-top:0.3rem;font-weight:600;">Lunes a Viernes, 08:00 – 18:00 horas</p>
-        </div>
-      </div>
-      <div class="form-card reveal">
-        <h3>📝 Envíanos un mensaje</h3>
-        <div id="contact-form">
-          <div class="form-group">
-            <label>Nombre completo *</label>
-            <input type="text" id="f-nombre" placeholder="Ej: María González" required>
-          </div>
-          <div class="form-group">
-            <label>Correo electrónico *</label>
-            <input type="email" id="f-email" placeholder="tu@correo.com" required>
-          </div>
-          <div class="form-group">
-            <label>Teléfono de contacto</label>
-            <input type="tel" id="f-tel" placeholder="+56 9 XXXX XXXX">
-          </div>
-          <div class="form-group">
-            <label>Asunto</label>
-            <select id="f-asunto">
-              <option value="">Selecciona un tema...</option>
-              <option>Matrículas e inscripciones</option>
-              <option>Información sobre niveles</option>
-              <option>Necesidades educativas especiales</option>
-              <option>Horarios y aranceles</option>
-              <option>Otro</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label>¿En qué podemos ayudarte?</label>
-            <textarea id="f-mensaje" placeholder="Cuéntanos sobre tu consulta..."></textarea>
-          </div>
-          <button class="btn-form" onclick="enviarFormulario()">💌 Enviar mensaje</button>
-        </div>
-        <div class="form-success" id="form-success">
-          ✅ ¡Mensaje enviado! Te contactaremos a la brevedad. Mientras tanto, puedes escribirnos por WhatsApp para una respuesta más rápida.
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
-  <div class="footer-inner">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <a class="footer-logo" href="#inicio">
-          <img src="https://jisanicolas.online/imagenes/logo.png" alt="Logo" onerror="this.style.display='none'">
-          <div class="footer-logo-text">San Nicolás<span>Jardín Infantil · Arica, Chile</span></div>
         </a>
-        <p class="footer-desc">35 años formando a los niños y niñas de Arica con amor, valores y dedicación. Un espacio donde cada pequeño puede crecer a su ritmo.</p>
-        <div style="display:flex;gap:0.5rem;margin-top:1rem;flex-wrap:wrap;">
-          <span class="footer-badge fb-green">✅ Educación inclusiva</span>
-          <span class="footer-badge fb-blue">🏅 35 años</span>
+
+        <div class="header-estado" id="estadoHeader">
+            <span class="led" id="ledEstado"></span>
+            <span id="textoEstado">Cargando…</span>
         </div>
-      </div>
-      <div class="footer-col">
-        <h5>Navegación</h5>
-        <ul>
-          <li><a href="#nosotros">Sobre Nosotros</a></li>
-          <li><a href="#niveles">Niveles Educativos</a></li>
-          <li><a href="#instalaciones">Instalaciones</a></li>
-          <li><a href="#ubicacion">Cómo Llegar</a></li>
-          <li><a href="#contacto">Contacto</a></li>
+
+        <ul class="header-nav">
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#niveles">Niveles</a></li>
+            <li><a href="#instalaciones">Instalaciones</a></li>
+            <li><a href="#ubicacion">Ubicación</a></li>
+            <li><a href="#contacto" class="cta">Contáctanos</a></li>
         </ul>
-      </div>
-      <div class="footer-col">
-        <h5>Contacto</h5>
-        <p>📍 Pje. Simón Molinares 3022, Arica</p>
-        <br>
-        <p>📞 (58) 221 8116</p>
-        <br>
-        <p>✉️ ji-sannicolas@hotmail.com</p>
-        <br>
-        <p>🕐 Lunes–Viernes 08:00–18:00</p>
-      </div>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero fondo-papel" id="inicio">
+        <div class="contenedor hero-grid">
+            <div>
+                <div class="hero-badge">
+                    <span class="puntito"></span> ¡Matrículas abiertas 2026!
+                </div>
+                <h1>Donde los niños<br />aprenden con <em>amor</em> 🌟</h1>
+                <p>35 años formando a los niños y niñas de Arica con dedicación, valores y alegría. Un espacio seguro donde cada pequeño puede crecer a su ritmo.</p>
+                <div class="hero-botones">
+                    <a href="#contacto" class="btn btn-primary">🎒 Inscribe a tu hijo/a</a>
+                    <a href="#nosotros" class="btn btn-secundario">📖 Conoce más</a>
+                </div>
+                <div class="hero-confianza">
+                    <span>✅ Educación inclusiva</span>
+                    <span>🏅 35 años de experiencia</span>
+                    <span>💛 Ambiente familiar</span>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-circulo">
+                    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Crect fill='%23f5d98f' width='300' height='300'/%3E%3Ctext x='50%25' y='50%25' font-size='90' text-anchor='middle' dominant-baseline='middle'%3E🏫%3C/text%3E%3C/svg%3E" alt="Jardín San Nicolás" />
+                </div>
+                <div class="hero-tarjeta tarjeta-1">
+                    <span class="icono">⭐</span>
+                    <div><span class="etiqueta">Confianza de familias</span>+200 familias atendidas</div>
+                </div>
+                <div class="hero-tarjeta tarjeta-2">
+                    <span class="icono">🎨</span>
+                    <div><span class="etiqueta">Actividades lúdicas</span>Aprender jugando</div>
+                </div>
+                <div class="hero-tarjeta tarjeta-3">
+                    <span class="icono">💚</span>
+                    <div><span class="etiqueta">Inclusión real</span>NEE atendidas</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BARRA DE CONFIANZA ===== -->
+    <div class="barra-confianza">
+        <div class="barra-inner">
+            <div class="confianza-item">
+                <div class="confianza-num">35+</div>
+                <div class="confianza-label">Años de experiencia</div>
+            </div>
+            <div class="confianza-divider"></div>
+            <div class="confianza-item">
+                <div class="confianza-num">200+</div>
+                <div class="confianza-label">Familias que confían</div>
+            </div>
+            <div class="confianza-divider"></div>
+            <div class="confianza-item">
+                <div class="confianza-num">4</div>
+                <div class="confianza-label">Niveles educativos</div>
+            </div>
+            <div class="confianza-divider"></div>
+            <div class="confianza-item">
+                <div class="confianza-num">100%</div>
+                <div class="confianza-label">Educación inclusiva</div>
+            </div>
+            <div class="confianza-divider"></div>
+            <div class="confianza-item">
+                <div class="confianza-num">8am</div>
+                <div class="confianza-label">Apertura diaria</div>
+            </div>
+        </div>
     </div>
-    <div class="footer-bottom">
-      <p>© 2026 Jardín Infantil San Nicolás · Arica, Chile. Todos los derechos reservados.</p>
-      <p class="footer-credits">Página hecha por <a href="https://www.instagram.com/ju4n_rpf.cll" target="_blank">@ju4n_rpf.cll</a> ❤️</p>
+
+    <!-- ===== NOSOTROS ===== -->
+    <section class="nosotros fondo-papel" id="nosotros">
+        <div class="contenedor">
+            <div class="reveal">
+                <span class="etiqueta-seccion">🏡 Sobre Nosotros</span>
+                <h2 class="titulo-seccion">Un hogar lejos del <em>hogar</em></h2>
+                <p class="bajada-seccion">Desde 1991, el Jardín Infantil San Nicolás ha sido el primer espacio de aprendizaje de cientos de niños en Arica.</p>
+            </div>
+            <div class="nosotros-grid">
+                <div class="nosotros-texto reveal">
+                    <p>Con <strong>más de 35 años de experiencia</strong> en Arica, somos un jardín infantil comprometido con el desarrollo integral de cada niño y niña. Creemos que los primeros años de vida son fundamentales para construir una base sólida de aprendizaje, afecto y valores.</p>
+                    <p>Nuestro equipo de educadoras y técnicos en párvulos trabaja con amor y dedicación cada día para que tu hijo/a se sienta seguro, feliz y motivado a aprender.</p>
+                    <div class="cita-destacada">
+                        💡 "Crecemos juntos en valores" — nuestra promesa a cada familia que nos elige.
+                    </div>
+                </div>
+                <div class="valores-grid reveal">
+                    <div class="valor-card">
+                        <span class="icono">💛</span>
+                        <h4>Amor y dedicación</h4>
+                        <p>Cada niño recibe atención personalizada y cariñosa.</p>
+                    </div>
+                    <div class="valor-card">
+                        <span class="icono">🌈</span>
+                        <h4>Inclusión y respeto</h4>
+                        <p>Valoramos la diversidad y atendemos necesidades especiales.</p>
+                    </div>
+                    <div class="valor-card">
+                        <span class="icono">🌱</span>
+                        <h4>Desarrollo integral</h4>
+                        <p>Fomentamos el crecimiento emocional, social y cognitivo.</p>
+                    </div>
+                    <div class="valor-card">
+                        <span class="icono">👨‍👩‍👧</span>
+                        <h4>Compromiso familiar</h4>
+                        <p>Las familias son parte activa de nuestra comunidad.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INCLUSIÓN ===== -->
+    <div class="inclusion">
+        <div class="inclusion-inner">
+            <div class="inclusion-icono">♿</div>
+            <div>
+                <h2>Educación Inclusiva y Especializada</h2>
+                <p>Atendemos niños y niñas con <strong>necesidades educativas especiales</strong>, incluyendo trastornos motores. Contamos con infraestructura adaptada, salas de usos múltiples y talleres lúdicos diseñados para garantizar que todos puedan aprender y disfrutar plenamente.</p>
+                <div class="inclusion-tags">
+                    <span class="inclusion-tag">🏃 Trastornos motores</span>
+                    <span class="inclusion-tag">🧠 NEE</span>
+                    <span class="inclusion-tag">🎭 Talleres lúdicos</span>
+                    <span class="inclusion-tag">🏫 Salas adaptadas</span>
+                </div>
+            </div>
+        </div>
     </div>
-  </div>
-</footer>
 
-<script>
-  // Scroll reveal
-  const revealEls = document.querySelectorAll('.reveal');
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if(entry.isIntersecting){
-        setTimeout(()=>{ entry.target.classList.add('visible'); }, i * 80);
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.1 });
-  revealEls.forEach(el => observer.observe(el));
+    <!-- ===== NIVELES ===== -->
+    <section class="niveles" id="niveles">
+        <div class="contenedor">
+            <div class="reveal">
+                <span class="etiqueta-seccion">🎓 Nuestros Niveles</span>
+                <h2 class="titulo-seccion">Un nivel para cada <em>etapa</em></h2>
+                <p class="bajada-seccion">Desde los más pequeñitos hasta la preparación para la enseñanza básica. Cada nivel está diseñado con amor y método.</p>
+            </div>
+            <div class="niveles-grid">
+                <div class="nivel-card reveal">
+                    <span class="emoji">👶</span>
+                    <h3>Medio Menor</h3>
+                    <span class="edad">1 a 2 años</span>
+                    <p>Descubrimiento del entorno y desarrollo de habilidades sociales básicas en un ambiente seguro y estimulante.</p>
+                    <ul class="nivel-lista">
+                        <li>Juego exploratorio</li>
+                        <li>Psicomotricidad</li>
+                        <li>Primeros hábitos</li>
+                    </ul>
+                </div>
+                <div class="nivel-card reveal">
+                    <span class="emoji">🧒</span>
+                    <h3>Medio Mayor</h3>
+                    <span class="edad">3 a 4 años</span>
+                    <p>Fortalecimiento de la autonomía y desarrollo del lenguaje a través del juego simbólico y la expresión creativa.</p>
+                    <ul class="nivel-lista">
+                        <li>Comunicación verbal</li>
+                        <li>Expresión artística</li>
+                        <li>Juego simbólico</li>
+                    </ul>
+                </div>
+                <div class="nivel-card reveal">
+                    <span class="emoji">🎒</span>
+                    <h3>Pre-Kínder y Kínder</h3>
+                    <span class="edad">4 a 6 años</span>
+                    <p>Preparación integral para la transición exitosa a la educación básica, con foco en habilidades académicas y sociales.</p>
+                    <ul class="nivel-lista">
+                        <li>Lectoescritura inicial</li>
+                        <li>Razonamiento matemático</li>
+                        <li>Autonomía personal</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  // Form
-  function enviarFormulario(){
-    const nombre = document.getElementById('f-nombre').value;
-    const email = document.getElementById('f-email').value;
-    if(!nombre || !email){ alert('Por favor, completa al menos tu nombre y correo electrónico.'); return; }
-    document.getElementById('contact-form').style.display='none';
-    document.getElementById('form-success').style.display='block';
-  }
+    <!-- ===== INSTALACIONES ===== -->
+    <section class="instalaciones fondo-papel" id="instalaciones">
+        <div class="contenedor">
+            <div class="reveal">
+                <span class="etiqueta-seccion">🏫 Instalaciones</span>
+                <h2 class="titulo-seccion">Espacios pensados para <em>ellos</em></h2>
+                <p class="bajada-seccion">Ambientes seguros, coloridos y estimulantes donde los niños se sienten a gusto y aprenden mejor.</p>
+            </div>
+            <div class="inst-grid">
+                <div class="inst-card reveal">
+                    <div class="inst-img" style="background: linear-gradient(145deg, #f5d98f, #d9b382);">
+                        <img src="https://jisanicolas.online/imagenes/entrada.jpg" alt="Entrada Principal" onerror="this.parentElement.style.background='linear-gradient(145deg,#f5d98f,#d9b382)'; this.style.display='none'" />
+                    </div>
+                    <div class="inst-info">
+                        <h4>🚪 Entrada Principal</h4>
+                        <p>Acceso seguro y amigable a nuestro jardín en Arica. Diseñado para recibir a cada familia con calidez.</p>
+                    </div>
+                </div>
+                <div class="inst-card reveal">
+                    <div class="inst-img" style="background: linear-gradient(145deg, #8ab9c9, #b5d3a8);">
+                        <img src="https://jisanicolas.online/imagenes/aula.jpg" alt="Nuestras Aulas" onerror="this.parentElement.style.background='linear-gradient(145deg,#8ab9c9,#b5d3a8)'; this.style.display='none'" />
+                    </div>
+                    <div class="inst-info">
+                        <h4>📚 Nuestras Aulas</h4>
+                        <p>Espacios amplios y preparados pedagógicamente para potenciar el aprendizaje y la creatividad.</p>
+                    </div>
+                </div>
+                <div class="inst-card reveal">
+                    <div class="inst-img" style="background: linear-gradient(145deg, #b5d3a8, #8ab9c9);">
+                        <img src="https://jisanicolas.online/imagenes/juegos.jpg" alt="Áreas de Juego" onerror="this.parentElement.style.background='linear-gradient(145deg,#b5d3a8,#8ab9c9)'; this.style.display='none'" />
+                    </div>
+                    <div class="inst-info">
+                        <h4>⛹️ Áreas de Juego</h4>
+                        <p>Patio seguro y equipado para la recreación, el desarrollo motor y el juego libre en un ambiente protegido.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  // Nav active
-  window.addEventListener('scroll', ()=>{
-    const nav = document.querySelector('nav');
-    if(window.scrollY > 20){ nav.style.boxShadow='0 4px 24px rgba(0,0,0,0.12)'; }
-    else { nav.style.boxShadow='0 4px 20px rgba(0,0,0,0.08)'; }
-  });
-</script>
+    <!-- ===== UBICACIÓN ===== -->
+    <section class="ubicacion" id="ubicacion">
+        <div class="contenedor">
+            <div class="reveal">
+                <span class="etiqueta-seccion">📍 Visítanos</span>
+                <h2 class="titulo-seccion">Estamos en <em>Arica</em></h2>
+                <p class="bajada-seccion">Un lugar accesible y seguro para todas las familias de Arica.</p>
+            </div>
+            <div class="ubicacion-grid">
+                <div>
+                    <div class="horario-card reveal">
+                        <h4>🕒 Horarios de Atención</h4>
+                        <div class="horario-fila"><span class="dia">Lunes</span><span class="hora">08:00 – 18:00 <span class="badge-abierto">Abierto</span></span></div>
+                        <div class="horario-fila"><span class="dia">Martes</span><span class="hora">08:00 – 18:00 <span class="badge-abierto">Abierto</span></span></div>
+                        <div class="horario-fila"><span class="dia">Miércoles</span><span class="hora">08:00 – 18:00 <span class="badge-abierto">Abierto</span></span></div>
+                        <div class="horario-fila"><span class="dia">Jueves</span><span class="hora">08:00 – 18:00 <span class="badge-abierto">Abierto</span></span></div>
+                        <div class="horario-fila"><span class="dia">Viernes</span><span class="hora">08:00 – 18:00 <span class="badge-abierto">Abierto</span></span></div>
+                        <div class="horario-fila"><span class="dia">Sábado</span><span class="hora">Cerrado <span class="badge-cerrado">Cerrado</span></span></div>
+                        <div class="horario-fila"><span class="dia">Domingo</span><span class="hora">Cerrado <span class="badge-cerrado">Cerrado</span></span></div>
+                    </div>
+                </div>
+                <div>
+                    <div class="direccion-card reveal">
+                        <h4>📍 Dirección</h4>
+                        <div class="dir-item">
+                            <span class="icono">📌</span>
+                            <div><span class="label">Ubicación</span><div class="valor">Arica, Chile</div></div>
+                        </div>
+                        <div class="dir-item">
+                            <span class="icono">📞</span>
+                            <div><span class="label">Teléfono</span><div class="valor">+56 58 221 8116</div></div>
+                        </div>
+                        <div class="dir-item">
+                            <span class="icono">✉️</span>
+                            <div><span class="label">Correo</span><div class="valor">contacto@jisanicolas.online</div></div>
+                        </div>
+                        <div class="mapa">
+                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3828.189374205494!2d-70.31053568410322!3d-18.47802828760519!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDI4JzQwLjkiUyA3MMKwMTgnMzIuMiJX!5e0!3m2!1ses!2scl!4v1647898765432!5m2!1ses!2scl" allowfullscreen loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACTO ===== -->
+    <section class="contacto fondo-papel" id="contacto">
+        <div class="contenedor">
+            <div class="reveal">
+                <span class="etiqueta-seccion">✉️ Contáctanos</span>
+                <h2 class="titulo-seccion">¿Quieres <em>agendar una visita</em>?</h2>
+                <p class="bajada-seccion">Escríbenos o completa el formulario y te responderemos a la brevedad.</p>
+            </div>
+            <div class="contacto-grid">
+                <div class="canales reveal">
+                    <a class="canal-btn" href="https://wa.me/56582218116?text=Hola!%20Quisiera%20informaci%C3%B3n%20sobre%20el%20Jard%C3%ADn%20Infantil%20San%20Nicol%C3%A1s." target="_blank">
+                        <span class="canal-icono">💬</span>
+                        <div class="canal-texto"><span class="label">WhatsApp</span><div class="valor">+56 58 221 8116</div></div>
+                    </a>
+                    <a class="canal-btn" href="mailto:contacto@jisanicolas.online">
+                        <span class="canal-icono">✉️</span>
+                        <div class="canal-texto"><span class="label">Correo electrónico</span><div class="valor">contacto@jisanicolas.online</div></div>
+                    </a>
+                    <a class="canal-btn" href="#ubicacion">
+                        <span class="canal-icono">📍</span>
+                        <div class="canal-texto"><span class="label">Dirección</span><div class="valor">Arica, Chile</div></div>
+                    </a>
+                </div>
+
+                <div class="form-card reveal">
+                    <h3>📝 Agenda tu visita</h3>
+                    <form id="formContacto">
+                        <div class="form-grupo">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" placeholder="Ej: María Pérez" required />
+                        </div>
+                        <div class="form-grupo">
+                            <label for="email">Correo electrónico</label>
+                            <input type="email" id="email" placeholder="tú@ejemplo.com" required />
+                        </div>
+                        <div class="form-grupo">
+                            <label for="telefono">Teléfono</label>
+                            <input type="tel" id="telefono" placeholder="+56 9 1234 5678" required />
+                        </div>
+                        <div class="form-grupo">
+                            <label for="mensaje">Mensaje</label>
+                            <textarea id="mensaje" placeholder="¿Qué día te gustaría visitarnos? ¿Alguna consulta en especial?"></textarea>
+                        </div>
+                        <button type="submit" class="btn-form">✉️ Enviar consulta</button>
+                    </form>
+                    <div class="form-success" id="formSuccess">✅ ¡Gracias! Tu mensaje ha sido enviado. Pronto nos pondremos en contacto contigo.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-inner">
+            <div class="footer-top">
+                <div>
+                    <div class="footer-logo">
+                        <img src="https://jisanicolas.online/imagenes/logo.png" alt="Logo San Nicolás" onerror="this.style.display='none'" />
+                        <div class="footer-logo-texto">
+                            San Nicolás
+                            <span>Jardín Infantil · Arica</span>
+                        </div>
+                    </div>
+                    <p class="footer-desc">35 años formando a los niños y niñas de Arica con dedicación, valores y alegría.</p>
+                </div>
+                <div class="footer-col">
+                    <h5>Navegación</h5>
+                    <ul>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                        <li><a href="#niveles">Niveles</a></li>
+                        <li><a href="#instalaciones">Instalaciones</a></li>
+                        <li><a href="#ubicacion">Ubicación</a></li>
+                        <li><a href="#contacto">Contacto</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h5>Contacto</h5>
+                    <ul>
+                        <li><a href="https://wa.me/56582218116" target="_blank">WhatsApp</a></li>
+                        <li><a href="mailto:contacto@jisanicolas.online">Correo</a></li>
+                        <li><a href="#ubicacion">Dirección</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Jardín Infantil San Nicolás. Todos los derechos reservados.</p>
+                <p class="footer-credits">
+                    Pagina hecha x <a href="https://ju4nstudio.online" target="_blank">ju4nstudio.online</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        (function() {
+            'use strict';
+
+            // ----- ESTADO DE APERTURA (Lun-Vie 8:00–18:00) -----
+            const led = document.getElementById('ledEstado');
+            const texto = document.getElementById('textoEstado');
+
+            function actualizarEstado() {
+                const ahora = new Date();
+                const dia = ahora.getDay(); // 0=domingo, 1=lunes, ..., 6=sábado
+                const horas = ahora.getHours();
+                const minutos = ahora.getMinutes();
+                const horaActual = horas + minutos / 60;
+
+                const esLaboral = (dia >= 1 && dia <= 5);
+                const estaAbierto = esLaboral && (horaActual >= 8 && horaActual < 18);
+
+                if (estaAbierto) {
+                    led.className = 'led abierto';
+                    texto.textContent = 'Abierto ahora 🌞';
+                } else {
+                    led.className = 'led cerrado';
+                    texto.textContent = 'Cerrado 🌙';
+                    if (!esLaboral) {
+                        texto.textContent = 'Cerrado · Fin de semana 🌙';
+                    } else if (horaActual < 8) {
+                        texto.textContent = 'Cerrado · Abrimos a las 8:00 🌙';
+                    } else if (horaActual >= 18) {
+                        texto.textContent = 'Cerrado · Cerramos a las 18:00 🌙';
+                    }
+                }
+            }
+
+            actualizarEstado();
+            // Actualizar cada 30 segundos por si cambia la hora
+            setInterval(actualizarEstado, 30000);
+
+            // ----- FORMULARIO -----
+            const form = document.getElementById('formContacto');
+            const success = document.getElementById('formSuccess');
+
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Validación básica
+                const nombre = document.getElementById('nombre').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const telefono = document.getElementById('telefono').value.trim();
+
+                if (!nombre || !email || !telefono) {
+                    alert('Por favor, completa todos los campos requeridos.');
+                    return;
+                }
+
+                // Simular envío exitoso
+                success.classList.add('mostrar');
+                form.reset();
+
+                // Ocultar el mensaje después de 6 segundos
+                setTimeout(function() {
+                    success.classList.remove('mostrar');
+                }, 6000);
+            });
+
+            // ----- SCROLL REVEAL (Intersection Observer) -----
+            const reveals = document.querySelectorAll('.reveal');
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver(function(entries) {
+                    entries.forEach(function(entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                        }
+                    });
+                }, {
+                    threshold: 0.15,
+                    rootMargin: '0px 0px -20px 0px'
+                });
+
+                reveals.forEach(function(el) {
+                    observer.observe(el);
+                });
+            } else {
+                // Fallback: mostrar todo
+                reveals.forEach(function(el) {
+                    el.classList.add('visible');
+                });
+            }
+
+        })();
+    </script>
+
 </body>
 </html>
